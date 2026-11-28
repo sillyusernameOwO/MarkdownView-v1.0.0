@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDview</title>
+    <script src="marked.min.js"></script>
+    <script src="purify.min.js"></script>
+    <link rel="stylesheet" href="styling.css">
+</head>
+<body>
+    <h2 class="mdviewtitle">Markdown Viewer:</h2>
+    <p class="line1">------</p>
+    <div id="preview">Your Markdown will be displayed here.</div>
+    <p class="line2">------</p>
+        <input type="file" id="Upload_File" name="UploadedFile" accept=".md, .markdown, text/markdown"/>
+        <p id="labelwarning"></p>
+        <p class="info">Drag and Drop Markdown (.md) files to view them effortlessly! You can also upload files.</p>
+        <script>
+            const fileInput = document.getElementById('Upload_File');
+            const preview = document.getElementById('preview');
+            const label = document.getElementById('labelwarning');
+
+            async function UploadMarkdown(file) {
+                if (!file) return;
+
+                const fileName = file.name.toLowerCase();
+                if (!fileName.endsWith('.md') && !fileName.endsWith('.markdown')) {
+                    label.textContent = `"${fileName}" file is not a markdown file. (.md or .markdown)`;
+                    return;
+                };
+
+                const raw = await file.text();
+
+                if (!raw.trim()) {
+                    label.textContent = "This Markdown file is empty. Nothing will be displayed.";
+                    return;
+                };
+
+                const convertedHTML = DOMPurify.sanitize(marked.parse(raw));
+
+                preview.innerHTML = convertedHTML;
+                label.textContent = "";
+            }
+
+            fileInput.addEventListener('change', async (e) => {
+                UploadMarkdown(e.target.files[0]);
+            });
+
+            window.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                document.body.classList.add('dragging');
+            });
+            window.addEventListener('dragleave', (e) => {
+                document.body.classList.remove('dragging');
+            });
+            window.addEventListener('drop', (e) => {
+                e.preventDefault();
+                document.body.classList.remove('dragging');
+
+                const droppedFile = e.dataTransfer.files[0];
+                UploadMarkdown(droppedFile);
+            });
+        </script>
+</body>
+</html>

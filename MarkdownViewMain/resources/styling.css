@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+body {
+    background-color: rgb(49, 49, 49);
+    font-family: "Inter", sans-serif;
+    color: white;
+    transition: background-color 0.4s ease;
+}
+
+body.dragging {
+    background-color: #686868;
+}
+
+#labelwarning {
+    color: red;
+}
+
+.mdviewtitle {
+    color: grey;
+}
+
+.info {
+    color: grey;
+}
+
+.line1 {
+    color: grey;
+}
+
+.line2 {
+    color: grey;
+}
